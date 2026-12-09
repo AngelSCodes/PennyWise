@@ -18,8 +18,42 @@ int main() {
     cout << "5. Financial Summary" << endl;
     cout << "6. Exit" << endl << endl;
 
+    //User input for menu option
     cout << "Please enter your option:" << endl;
     cin >> option;
+
+    //Input validation for menu option
+    if (option < 1 || option > 6) {
+        cout << "Invalid option. Please select a valid option from the menu." << endl;
+        return 1; // Exit with error code
+    }
+
+    // Handle user selection
+    switch (option) {
+        case 1:
+            cout << "You selected Monthly Budget." << endl;
+            // Call function to handle Monthly Budget (to be implemented)
+            break;
+        case 2:
+            cout << "You selected Savings Planner." << endl;
+            // Call function to handle Savings Planner (to be implemented)
+            break;
+        case 3:
+            cout << "You selected Simple Interest Calculator." << endl;
+            // Call function to handle Simple Interest Calculator (to be implemented)
+            break;
+        case 4:
+            cout << "You selected Loan Calculator." << endl;
+            // Call function to handle Loan Calculator (to be implemented)
+            break;
+        case 5:
+            cout << "You selected Financial Summary." << endl;
+            // Call function to handle Financial Summary (to be implemented)
+            break;
+        case 6:
+            cout << "Exiting the program. Goodbye!" << endl;
+            break;
+    }
     
     return 0;
 }
