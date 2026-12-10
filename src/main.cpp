@@ -1,4 +1,8 @@
 #include <iostream>
+#include <iomanip>
+#include <string>
+#include <limits>
+#include <cmath>
 
 using namespace std;
 
@@ -11,6 +15,7 @@ void handleLoanCalculator();
 int main() {
     int option;
 
+  
     //Display welcome message and menu options
     cout << "==============================" << endl;
     cout << "          PennyWise           " << endl;
@@ -29,12 +34,14 @@ int main() {
     cout << "Please enter your option: ";
     cin >> option;
 
+
     //Input validation for menu option
     if (cin.fail()) {
     cout << "Invalid input. Please enter a number." << endl;
     return 1;
 }
     if (option < 1 || option > 5) {
+    
         cout << "Invalid option. Please select a valid option from the menu." << endl;
         return 1; // Exit with error code
     }
@@ -43,7 +50,7 @@ int main() {
     switch (option) {
         case 1:
             cout << "You selected Monthly Budget." << endl;
-            // Call function to handle Monthly Budget (to be implemented)
+            handleMonthlyBudget();
             break;
         case 2:
             cout << "You selected Savings Planner." << endl;
@@ -61,6 +68,49 @@ int main() {
             cout << "Exiting the program. Goodbye!" << endl;
             break;
     }
-    
     return 0;
+}
+    
+  
+
+
+//Function definitions
+
+void handleMonthlyBudget() {
+    double income, expenses, balance;
+
+    //Input for monthly income
+    cout << "Enter your monthly income: ";
+    cin >> income;
+
+    //Input validation for income
+    if (cin.fail() || income < 0) {
+        cout << "Invalid input. Please enter a positive number for income." << endl;
+        return;
+    }
+
+    //Input for monthly expenses
+    cout << "Enter your total monthly expenses: ";
+    cin >> expenses;
+
+    //Input validation for expenses
+    if (cin.fail() || expenses < 0) {
+        cout << "Invalid input. Please enter a positive number for expenses." << endl;
+        return;
+    }
+
+    //Calculate balance
+    balance = income - expenses;
+
+    //Display results
+    cout << fixed << setprecision(2);
+    cout << "Your monthly balance: R" << balance << endl;
+
+    if (balance <= 0) {
+        cout << "Warning: You are spending more than you earn!" << endl;
+    } else if (balance == 0) {
+        cout << "You are breaking even this month." << endl;
+    } else {
+        cout << "Good job! You are saving money this month." << endl;
+    }
 }
