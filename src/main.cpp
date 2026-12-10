@@ -2,6 +2,12 @@
 
 using namespace std;
 
+//Function declarations
+void handleMonthlyBudget();
+void handleSavingsPlanner();
+void handleSimpleInterestCalculator();
+void handleLoanCalculator();
+
 int main() {
     int option;
 
@@ -15,15 +21,20 @@ int main() {
     cout << "2. Savings Planner" << endl;
     cout << "3. Simple Interest Calculator" << endl;
     cout << "4. Loan Calculator" << endl;
-    cout << "5. Financial Summary" << endl;
-    cout << "6. Exit" << endl << endl;
+    cout << "5. Exit" << endl;
+
+    //For future: Add Financial Summary
 
     //User input for menu option
-    cout << "Please enter your option:" << endl;
+    cout << "Please enter your option: ";
     cin >> option;
 
     //Input validation for menu option
-    if (option < 1 || option > 6) {
+    if (cin.fail()) {
+    cout << "Invalid input. Please enter a number." << endl;
+    return 1;
+}
+    if (option < 1 || option > 5) {
         cout << "Invalid option. Please select a valid option from the menu." << endl;
         return 1; // Exit with error code
     }
@@ -47,10 +58,6 @@ int main() {
             // Call function to handle Loan Calculator (to be implemented)
             break;
         case 5:
-            cout << "You selected Financial Summary." << endl;
-            // Call function to handle Financial Summary (to be implemented)
-            break;
-        case 6:
             cout << "Exiting the program. Goodbye!" << endl;
             break;
     }
