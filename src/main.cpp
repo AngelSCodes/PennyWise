@@ -62,7 +62,7 @@ int main() {
             break;
         case 4:
             cout << "You selected Loan Calculator." << endl;
-            // Call function to handle Loan Calculator (to be implemented)
+            handleLoanCalculator();
             break;
         case 5:
             cout << "Exiting the program. Goodbye!" << endl;
@@ -218,4 +218,54 @@ void handleSimpleInterestCalculator() {
     cout << fixed << setprecision(2);
     cout << "The simple interest is: R" << simpleInterest << endl;
     cout << "The total amount after " << time << " years will be: R" << totalAmount << endl;
+}
+
+void handleLoanCalculator() {
+    double loanAmount, annualInterestRate, monthlyPayment;
+    int loanTermYears;
+
+    //Input for loan amount
+    cout << "Enter the loan amount: ";
+    cin >> loanAmount;
+
+    //Input validation for loan amount
+    if (cin.fail() || loanAmount <= 0) {
+        cout << "Invalid input. Please enter a positive number for loan amount." << endl;
+        return;
+    }
+
+    //Input for annual interest rate
+    cout << "Enter the annual interest rate (in %): ";
+    cin >> annualInterestRate;
+
+    //Input validation for annual interest rate
+    if (cin.fail() || annualInterestRate < 0) {
+        cout << "Invalid input. Please enter a positive number for annual interest rate." << endl;
+        return;
+    }
+
+    //Input for loan term in years
+    cout << "Enter the loan term in years: ";
+    cin >> loanTermYears;
+
+    //Input validation for loan term
+    if (cin.fail() || loanTermYears <= 0) {
+        cout << "Invalid input. Please enter a positive number for loan term." << endl;
+        return;
+    }
+
+    //Calculate monthly payment using the formula for an amortizing loan
+    double monthlyInterestRate = annualInterestRate / 100 / 12;
+    int totalPayments = loanTermYears * 12;
+
+    if (monthlyInterestRate == 0) {
+        monthlyPayment = loanAmount / totalPayments; // Avoid division by zero
+    } else {
+        monthlyPayment = (loanAmount * monthlyInterestRate) /
+                         (1 - pow(1 + monthlyInterestRate, -totalPayments));
+    }
+
+    //Display results
+    cout << fixed << setprecision(2);
+    cout << "Your monthly payment will be: R" << monthlyPayment << endl;
 }
