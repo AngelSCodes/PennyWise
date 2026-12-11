@@ -58,7 +58,7 @@ int main() {
             break;
         case 3:
             cout << "You selected Simple Interest Calculator." << endl;
-            // Call function to handle Simple Interest Calculator (to be implemented)
+            handleSimpleInterestCalculator();
             break;
         case 4:
             cout << "You selected Loan Calculator." << endl;
@@ -173,4 +173,49 @@ void handleSavingsPlanner() {
     //Display results
     cout << fixed << setprecision(2);
     cout << "Your projected savings after " << years << " years: R" << futureValue << endl;
+}
+
+void handleSimpleInterestCalculator() {
+    double principal, rate, time, simpleInterest, totalAmount;
+
+    //Input for principal amount
+    cout << "Enter the principal amount: ";
+    cin >> principal;
+
+    //Input validation for principal amount
+    if (cin.fail() || principal < 0) {
+        cout << "Invalid input. Please enter a positive number for principal amount." << endl;
+        return;
+    }
+
+    //Input for annual interest rate
+    cout << "Enter the annual interest rate (in %): ";
+    cin >> rate;
+
+    //Input validation for annual interest rate
+    if (cin.fail() || rate < 0) {
+        cout << "Invalid input. Please enter a positive number for annual interest rate." << endl;
+        return;
+    }
+
+    //Input for time in years
+    cout << "Enter the time in years: ";
+    cin >> time;
+
+    //Input validation for time
+    if (cin.fail() || time <= 0) {
+        cout << "Invalid input. Please enter a positive number for time." << endl;
+        return;
+    }
+
+    //Calculate simple interest
+    simpleInterest = (principal * rate * time) / 100;
+
+    //Calculate total amount after interest
+    totalAmount = principal + simpleInterest;
+
+    //Display results
+    cout << fixed << setprecision(2);
+    cout << "The simple interest is: R" << simpleInterest << endl;
+    cout << "The total amount after " << time << " years will be: R" << totalAmount << endl;
 }
