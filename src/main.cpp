@@ -54,7 +54,7 @@ int main() {
             break;
         case 2:
             cout << "You selected Savings Planner." << endl;
-            // Call function to handle Savings Planner (to be implemented)
+            handleSavingsPlanner();
             break;
         case 3:
             cout << "You selected Simple Interest Calculator." << endl;
@@ -106,11 +106,71 @@ void handleMonthlyBudget() {
     cout << fixed << setprecision(2);
     cout << "Your monthly balance: R" << balance << endl;
 
-    if (balance <= 0) {
+    if (balance < 0) {
         cout << "Warning: You are spending more than you earn!" << endl;
     } else if (balance == 0) {
         cout << "You are breaking even this month." << endl;
     } else {
         cout << "Good job! You are saving money this month." << endl;
     }
+}
+
+void handleSavingsPlanner() {
+    double currentSavings, monthlyContribution, annualInterestRate, years, futureValue;
+
+    //Input for current savings
+    cout << "Enter your current savings: ";
+    cin >> currentSavings;
+
+    //Input validation for current savings
+    if (cin.fail() || currentSavings < 0) {
+        cout << "Invalid input. Please enter a positive number for current savings." << endl;
+        return;
+    }
+
+    //Input for monthly contribution
+    cout << "Enter your monthly contribution: ";
+    cin >> monthlyContribution;
+
+    //Input validation for monthly contribution
+    if (cin.fail() || monthlyContribution < 0) {
+        cout << "Invalid input. Please enter a positive number for monthly contribution." << endl;
+        return;
+    }
+
+    //Input for annual interest rate
+    cout << "Enter the annual interest rate (in %): ";
+    cin >> annualInterestRate;
+
+    //Input validation for annual interest rate
+    if (cin.fail() || annualInterestRate < 0) {
+        cout << "Invalid input. Please enter a positive number for annual interest rate." << endl;
+        return;
+    }
+
+    //Input for number of years
+    cout << "Enter the number of years you plan to save: ";
+    cin >> years;
+
+    //Input validation for number of years
+    if (cin.fail() || years <= 0) {
+        cout << "Invalid input. Please enter a positive number for years." << endl;
+        return;
+    }
+
+    //Calculate future value using the formula for compound interest with monthly contributions
+    double monthlyInterestRate = annualInterestRate / 100 / 12;
+    int totalMonths = static_cast<int>(years * 12);
+
+    // Handle case where monthly interest rate is zero to avoid division by zero
+    if (monthlyInterestRate == 0) {
+        futureValue = currentSavings + (monthlyContribution * totalMonths);
+    } else {
+        futureValue = currentSavings * pow(1 + monthlyInterestRate, totalMonths) +
+                      monthlyContribution * (pow(1 + monthlyInterestRate, totalMonths) - 1) / monthlyInterestRate;
+    }
+
+    //Display results
+    cout << fixed << setprecision(2);
+    cout << "Your projected savings after " << years << " years: R" << futureValue << endl;
 }
